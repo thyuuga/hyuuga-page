@@ -149,6 +149,49 @@ html:lang(zh) #concept h2, html:lang(ja) #concept h2 { max-width: 8em; font-size
 #concept .project-copy { max-width: 58ch; font-size: 1.125rem; }
 #concept .project-copy p { font-size: inherit; }
 
+.mio-live { padding-block: 0; }
+.mio-live .section-grid { grid-template-columns: 2fr 3fr; align-items: center; }
+.live-backdrop img { object-position: center bottom; }
+.live-backdrop::after {
+  background:
+    linear-gradient(180deg, var(--bg), transparent 12%, transparent 88%, var(--bg)),
+    linear-gradient(90deg, #faf9f6ef, #faf9f6b3 30%, transparent 65%);
+}
+.live-copy { padding-block: 64px; }
+.live-copy p { max-width: 36ch; margin-block: 20px 28px; color: var(--muted); font-size: 1.05rem; }
+.live-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; min-height: 44px; }
+.live-controls button {
+  min-height: 44px;
+  padding: 9px 18px;
+  border-radius: 24px;
+  border: 1px solid #aac4d6;
+  color: var(--text);
+  background: #fffefaac;
+  font-size: .88rem;
+}
+.live-controls button:hover { background: var(--surface); }
+.live-controls button:not([hidden]) { display: inline-flex; align-items: center; gap: 9px; }
+.live-toggle::before { content: ""; width: 4px; height: 12px; border-inline: 3px solid; }
+.live-toggle[data-action="play"]::before {
+  width: 0; height: 0; border: 6px solid transparent; border-right: 0; border-left: 10px solid;
+}
+.live-toggle[data-action="retry"]::before { display: none; }
+.live-status { font-size: .85rem; color: var(--muted); }
+.live-stage {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 780px, 80svh);
+  aspect-ratio: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 90%, transparent);
+}
+.live-stage.is-full { mask-image: none; }
+.live-stage img { position: absolute; left: 50%; transform: translateX(-50%); height: 180%; width: auto; }
+.live-stage.is-full img { height: 100%; }
+.live-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.live-stage.is-ready canvas { opacity: 1; }
+.live-stage.is-ready img { opacity: 0; }
+
 /* One visual at a time. Inactive panels retain their geometry, not focus or animation. */
 .showcase-modes { display: flex; flex-wrap: wrap; gap: 6px; width: fit-content; max-width: 100%; margin: 0 0 20px; padding: 5px; border: 1px solid var(--line); border-radius: 24px; background: #edf4f7; }
 .showcase-modes button { min-height: 42px; padding: 9px 20px; border: 0; border-radius: 20px; color: var(--muted); background: transparent; font: inherit; font-size: .9rem; line-height: 1.5; cursor: pointer; }
@@ -388,7 +431,7 @@ html:lang(zh) .atmosphere-copy h2, html:lang(ja) .atmosphere-copy h2 { font-size
   .mio-header-brand { grid-column: 1; grid-row: 1; gap: 10px; }
   .mio-page-marker { padding-left: 10px; }
   .language-switcher { grid-column: 2; grid-row: 1; gap: 5px; }
-  .nav-links { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; gap: 6px 24px; font-size: .78rem; }
+  .nav-links { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 6px; max-width: 420px; font-size: clamp(.7rem, 3.2vw, .78rem); }
   .nav-links a { padding-block: 5px; }
   .section { padding-block: 48px; }
   .section-kicker { margin-bottom: 22px; }
@@ -406,6 +449,13 @@ html:lang(zh) .atmosphere-copy h2, html:lang(ja) .atmosphere-copy h2 { font-size
   #concept h2 { font-size: clamp(2.2rem, 8.5vw, 3rem); }
   html:lang(zh) #concept h2, html:lang(ja) #concept h2 { font-size: clamp(2rem, 7.5vw, 2.7rem); }
   #concept .project-copy { font-size: 1.0625rem; }
+  .mio-live { padding-block: 0; }
+  .mio-live .section-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .live-copy { padding-block: 42px 0; }
+  .live-copy p { font-size: 1rem; margin-block: 12px 18px; }
+  .live-backdrop img { object-position: right bottom; }
+  .live-backdrop::after { background: linear-gradient(180deg, var(--bg), #faf9f6cf 28%, transparent 60%, transparent 90%, var(--bg)); }
+  .live-stage { width: min(100vw, 520px); }
   .room-showcase .atmosphere-copy { grid-template-columns: 1fr; gap: 20px; padding-block: 24px; }
   /* The same scene height in both modes; a modest crop keeps room context
      above the compact thumbnail strip instead of producing a tall portrait crop. */
@@ -435,7 +485,6 @@ html:lang(zh) .atmosphere-copy h2, html:lang(ja) .atmosphere-copy h2 { font-size
 @media (max-width: 360px) {
   :root { --page-gutter: 18px; }
   .atmosphere-section { --room-side-space: 18px; }
-  .nav-links { gap: 6px 18px; }
   .mio-page-marker { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

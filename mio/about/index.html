@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="sky-blue.css?v=fa280ebc574e" />
+    <link rel="stylesheet" href="sky-blue.css?v=3a4f2b06d581" />
     <link rel="stylesheet" href="/cursors.css" />
   </head>
   <body class="mio-sky-blue">
@@ -28,6 +28,7 @@
         </div>
         <nav class="nav-links">
           <a href="#concept" data-i18n="mio.nav.concept">Concept</a>
+          <a href="#live2d">Live2D</a>
           <a href="#atmosphere" data-i18n="mio.nav.atmosphere">
             Atmosphere
           </a>
@@ -97,6 +98,42 @@
           </div>
         </section>
 
+        <section class="section project-section mio-live" id="live2d" aria-labelledby="live-title">
+          <div class="section-art live-backdrop" aria-hidden="true">
+            <img src="../../asset/mio/sky-blue/access-skyline.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" />
+          </div>
+          <div class="section-grid">
+            <div class="live-copy">
+              <div class="section-kicker">02 / Mio Live2D</div>
+              <h2 id="live-title" data-i18n="mio.live.title">When our eyes meet.</h2>
+              <p data-i18n="mio.live.hint">Move your cursor or tap the scene. Mio will follow you with her eyes.</p>
+              <div class="live-controls">
+                <button type="button" class="live-framing" hidden>
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/>
+                  </svg>
+                  <span data-i18n="mio.live.full">Full view</span>
+                  <span data-i18n="mio.live.close" hidden>Close-up</span>
+                </button>
+                <button type="button" class="live-toggle" hidden>
+                  <span data-i18n="mio.live.pause">Pause</span>
+                  <span data-i18n="mio.live.play" hidden>Play</span>
+                  <span data-i18n="mio.live.retry" hidden>Retry</span>
+                </button>
+                <span class="live-status" role="status">
+                  <span data-i18n="mio.live.loading" hidden>Loading Mio…</span>
+                  <span data-i18n="mio.live.error" hidden>Animation unavailable.</span>
+                </span>
+              </div>
+            </div>
+            <div class="live-stage">
+              <img src="psd2live/mio.webp" width="885" height="1620" loading="lazy" decoding="async"
+                alt="Mio in a cream cardigan and floral dress" data-i18n-alt="mio.live.alt" />
+              <canvas aria-hidden="true"></canvas>
+            </div>
+          </div>
+        </section>
+
         <section
           class="section project-section atmosphere-section"
           id="atmosphere" data-mode-switcher
@@ -104,7 +141,7 @@
         >
           <div class="room-controls">
             <div class="section-kicker" data-i18n="mio.atmosphere.kicker">
-              02 / Atmosphere
+              03 / Atmosphere
             </div>
             <div class="showcase-modes" role="tablist" aria-labelledby="atmosphere-title">
               <button type="button" id="room-intro-tab" role="tab" aria-selected="true" aria-controls="room-intro" tabindex="0" data-i18n="mio.atmosphere.introMode">Mio’s room</button>
@@ -288,7 +325,7 @@
             <img src="../../asset/mio/sky-blue/character-sky.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="section-kicker" data-i18n="mio.presence.kicker">
-            03 / Presence
+            04 / Presence
           </div>
           <div class="showcase-modes" role="tablist" aria-labelledby="presence-title">
             <button type="button" id="presence-intro-tab" role="tab" aria-selected="true" aria-controls="presence-intro" tabindex="0" data-i18n="mio.presence.introMode">Meet Mio</button>
@@ -429,7 +466,7 @@
           aria-labelledby="showcase-title"
         >
           <div class="section-kicker" data-i18n="mio.showcase.kicker">
-            04 / Showcase
+            05 / Showcase
           </div>
           <div class="section-grid">
             <h2 id="showcase-title" data-i18n="mio.showcase.title">
@@ -516,7 +553,7 @@
           aria-labelledby="system-title"
         >
           <div class="section-kicker" data-i18n="mio.system.kicker">
-            05 / System
+            06 / System
           </div>
           <div class="section-grid">
             <h2 id="system-title" data-i18n="mio.system.title">
@@ -565,7 +602,7 @@
             <img src="../../asset/mio/sky-blue/access-skyline.webp" width="1672" height="941" alt="" loading="lazy" decoding="async" />
           </div>
           <div class="section-kicker" data-i18n="mio.access.kicker">
-            06 / Access
+            07 / Access
           </div>
           <div class="section-grid">
             <h2 id="access-title" data-i18n="mio.access.title">
@@ -600,5 +637,6 @@
     <script src="../../script.js"></script>
     <script type="module" src="./modes.mjs"></script>
     <script type="module" src="./expressions.mjs"></script>
+    <script type="module" src="./live.mjs"></script>
   </body>
 </html>
