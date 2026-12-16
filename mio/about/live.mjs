@@ -16,6 +16,94 @@ export function gazeAt(rect, zoom, x, y) {
   ];
 }
 
+// Same critically damped spring as the exported eye tracker, in seconds.
+function spring() {
+  let value = 0, velocity = 0;
+  return (target, dt) => {
+    velocity += (120 * (target - value) - 2 * Math.sqrt(120) * velocity) * dt;
+    value += velocity * dt;
+    return value;
+  };
+}
+
+// Let the eyes handle small glances. Ease the neck into larger turns.
+function neckTarget(value) {
+  const t = Math.min(1, Math.max(0, (Math.abs(value) - .06) / .20));
+  return value * t * t * (3 - 2 * t);
+}
+
+export function createGaze(player) {
+  // Retain native blinks, breathing (including resting head motion) and hair
+  // physics. Native LOOK couples eye, head and body motion on the same frame.
+  player.behaviors(1 | 2);
+  const eyeX = spring(), eyeY = spring(), headX = spring(), headY = spring();
+  let x = 0, y = 0, goalX = 0, goalY = 0;
+  let lead = 0, tracking = false, still = 0, anchorX = 0, anchorY = 0;
+  let engaged = false, cooldown = 0, tiltTime = Infinity, tiltSide = 1;
+
+  function lookAt(nextX, nextY) {
+    x = nextX;
+    y = nextY;
+    if (!engaged || Math.hypot(x - anchorX, y - anchorY) > .06) {
+      anchorX = x;
+      anchorY = y;
+      still = 0;
+    }
+    engaged = true;
+  }
+
+  function reset() {
+    engaged = tracking = false;
+    x = y = goalX = goalY = lead = still = 0;
+  }
+
+  function update(dt) {
+    // A brief pass across the canvas should not queue a delayed head turn.
+    // Once following, move continuously until the pointer settles again.
+    const steps = Math.max(1, Math.ceil(dt * 120 - 1e-6));
+    const step = dt / steps;
+    let ex, ey, hx, hy;
+    for (let i = 0; i < steps; i++) {
+      ex = eyeX(x, step);
+      ey = eyeY(y, step);
+      const nx = neckTarget(x), ny = neckTarget(y);
+      if (engaged) still += step;
+      if (!tracking) {
+        lead = Math.hypot(nx - goalX, ny - goalY) > .025 ? lead + step : 0;
+        tracking = lead >= .12;
+      }
+      if (tracking) {
+        goalX = nx;
+        goalY = ny;
+        if (still > .25) {
+          tracking = false;
+          lead = 0;
+        }
+      }
+      hx = headX(goalX, step);
+      hy = headY(goalY, step);
+    }
+
+    // One small, independent tilt after sustained attention, never on a loop.
+    cooldown -= dt;
+    tiltTime += dt;
+    if (engaged && still >= 3.5 && still - dt < 3.5 && cooldown <= 0) {
+      tiltSide *= -1;
+      tiltTime = 0;
+      cooldown = 15;
+    }
+    const tilt = tiltTime < 2.4 ? tiltSide * 1.6 * Math.sin(Math.PI * tiltTime / 2.4) ** 2 : 0;
+
+    player.setParameter('ParamEyeBallX', ex);
+    player.setParameter('ParamEyeBallY', ey);
+    player.setParameter('ParamAngleX', 30 * .75 * hx);
+    player.setParameter('ParamAngleY', 20 * .80 * hy);
+    player.setParameter('ParamAngleZ', -30 * .40 * hx * hy + tilt);
+    player.setParameter('ParamBodyAngleX', 3.3 * .80 * hx);
+  }
+  return { lookAt, reset, update };
+}
+
 function initLive(section) {
   const stage = section.querySelector('.live-stage');
   const canvas = stage.querySelector('canvas');
@@ -25,7 +113,7 @@ function initLive(section) {
   let paused = motion.matches;
   let visible = false;
   let full = false;
-  let player;
+  let player, gaze;
   let state = 'idle';
   let returnTimer;
 
@@ -45,7 +133,7 @@ function initLive(section) {
 
   function resetGaze() {
     clearTimeout(returnTimer);
-    player?.lookAt(0, 0);
+    gaze?.reset();
   }
 
   function sync() {
@@ -62,7 +150,7 @@ function initLive(section) {
   function fail(error) {
     console.warn('Mio Live2D:', error);
     player?.dispose();
-    player = null;
+    player = gaze = null;
     stage.classList.remove('is-ready');
     state = 'error';
     controls();
@@ -77,6 +165,13 @@ function initLive(section) {
       const { P2LPlayer } = await import('./psd2live/p2l.js');
       const asset = name => new URL('./psd2live/' + name, import.meta.url);
       player = await P2LPlayer.create(canvas, asset('p2l_runtime.wasm'), asset('Mio-Quiet-PSD2Live.p2lrt'));
+      gaze = createGaze(player);
+      // Run before physics on the existing player clock, including pause/resume.
+      const update = player.update.bind(player);
+      player.update = dt => {
+        gaze.update(dt);
+        update(dt);
+      };
       framePortrait(player, full);
       player.update(0);
       player.draw();
@@ -91,7 +186,7 @@ function initLive(section) {
   function follow(event) {
     if (!player?.animation || event.target.closest('button')) return;
     clearTimeout(returnTimer);
-    player.lookAt(...gazeAt(canvas.getBoundingClientRect(), player.view.zoom, event.clientX, event.clientY));
+    gaze.lookAt(...gazeAt(canvas.getBoundingClientRect(), player.view.zoom, event.clientX, event.clientY));
   }
 
   section.addEventListener('pointermove', follow);
