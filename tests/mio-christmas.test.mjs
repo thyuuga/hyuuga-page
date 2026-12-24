@@ -29,12 +29,15 @@ test('the Christmas film sits between the hero and concept and waits for a click
   assert(file.isFile() && file.size > 0, poster);
 });
 
-test('each language selects its own Christmas film and unknown languages use English', () => {
-  // MP4 files are deployed separately. A clean checkout only contains the poster.
+test('each language selects a deployable Christmas film and both fallbacks use English', () => {
   for (const language of ['en', 'zh', 'ja']) {
     const path = assetPath(christmasVideoSrc(language));
-    assert.equal(path, '/asset/mio/video/Mio_Christmas_' + language.toUpperCase() + '.mp4');
+    assert.equal(path, '/asset/mio/video/web/Mio_Christmas_' + language.toUpperCase() + '.mp4');
+    const file = statSync(new URL('..' + path, import.meta.url));
+    assert(file.isFile() && file.size > 0 && file.size <= 25 * 1024 * 1024, path);
   }
+  const fallback = html.match(/<noscript>\s*<a href="([^"]+\.mp4)"/);
+  assert.equal(assetPath(fallback[1]), christmasVideoSrc('en'));
   assert.equal(christmasVideoSrc('fr'), christmasVideoSrc('en'));
 });
 

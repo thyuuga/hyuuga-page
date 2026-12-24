@@ -1,6 +1,6 @@
 export function christmasVideoSrc(language) {
   const code = language === 'zh' || language === 'ja' ? language.toUpperCase() : 'EN';
-  return `/asset/mio/video/Mio_Christmas_${code}.mp4`;
+  return `/asset/mio/video/web/Mio_Christmas_${code}.mp4`;
 }
 
 export function initChristmasFilm(section) {

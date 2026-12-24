@@ -1,2 +1,2 @@
-# Mio videos are uploaded directly to the Raspberry Pi. Track the WebP cover.
+# Keep source MP4s local. The site ships the optimized copies in video/web/.
 /asset/mio/video/*.mp4
