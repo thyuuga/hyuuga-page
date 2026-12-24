@@ -48,6 +48,8 @@ Inter 和 Newsreader 由页面中的 Google Fonts 样式表加载；网络不可
 - **首页语言转场**：`script.js` 的 `switchLanguage` 控制切换；`home-v2.css` 的 `.localized-copy` 控制文字透明度。先淡出 120ms，在 140ms 时换文案，再淡入 180ms；连续点击以最后一次为准。内层文字与原有滚动动画相互独立。
 - 两种效果均响应 `prefers-reduced-motion`。初次加载语言不播放转场。
 
+Mio 介绍页的[圣诞特别篇](mio/about/index.html#christmas)位于首屏与「01 / 概念」之间。三语视频和 22.5 秒处的无字幕 WebP 封面位于 [asset/mio/video/](asset/mio/video/)。[christmas.mjs](mio/about/christmas.mjs) 在点击封面时按当前页面语言加载对应的 MP4。切换语言会停止播放并恢复封面，重新点击后才下载另一版视频。
+
 Mio 介绍页的 02 / Mio Live2D 位于 [概念与氛围之间](mio/about/index.html#live2d)。[live.mjs](mio/about/live.mjs) 在人物进入视口时加载 [PSD2Live 网页导出包](mio/about/psd2live/) 中的播放器、WebAssembly 和模型（约 21 MiB）。保留三者的配套版本，部署时确保服务器能提供 `.p2lrt` 和 `.wasm` 文件。静态图 `mio.webp` 来自模型初始帧，供加载中、减少动态效果和加载失败时显示。更换模型时同步更新静态图，并核对眼睛位置和近景构图。移动鼠标或触屏点按可改变视线，离开画面或切到后台会暂停渲染。
 
 Mio 介绍页的六种表情由 `mio/about/expressions.mjs` 管理，使用 `asset/mio_illustration_live_{表情}_{open|closed}.png` 成对素材。`blink.mjs` 参考 PJMIO 的眨眼时序（间隔 3–6.5 秒、闭眼 85–125ms、偶尔连眨），睁闭眼瞬时互斥显示；`sky-blue.css` 为两帧提供共用的轻微呼吸动画。离开视口、页面隐藏、切换表情或开启减少动态效果时暂停；图片加载失败或尺寸不匹配时保留可用的睁眼图。更换素材时应保持每对图片尺寸、人物位置及透明边缘一致。`proud` 睁闭眼引用已带图片 SHA-256 前 12 位版本号；替换同名图片后需同步更新对应 `v` 参数，避免新尺寸声明遇到浏览器缓存的旧图片。
@@ -81,6 +83,8 @@ git diff --check
 ## 提交与发布
 
 这是静态站点，部署时应将仓库中的网页及资源目录作为站点根目录提供服务，并支持目录下的 `index.html`。无需构建产物。
+
+Mio 圣诞短片的封面 `Mio_Christmas.webp` 随网页提交。将 `Mio_Christmas_ZH.mp4`、`Mio_Christmas_EN.mp4` 和 `Mio_Christmas_JA.mp4` 手动上传到树莓派网站根目录下的 `asset/mio/video/`，保留文件名大小写。Git 会忽略该目录下的 MP4，部署时如有清理或镜像同步步骤，需保留这些文件。
 
 Git 远端为 `https://github.com/thyuuga/hyuuga-page.git`。`git commit` 只记录本地版本，`git push` 才上传远端。仓库目前未包含部署脚本或 CI 配置，也未记录实际托管平台；推送是否自动发布，应以托管平台的配置与部署记录为准。
 

@@ -248,6 +248,11 @@ const translations = {
     "mio.hero.subtitle": "Emotionally persistent AI companion",
     "mio.hero.intro":
       "A small companion world for long conversations, soft memory, and the feeling of being met again after time has passed.",
+    "mio.christmas.kicker": "Christmas Special · 2026",
+    "mio.christmas.title": "Do you remember our promise?",
+    "mio.christmas.play": "Play Mio’s Christmas film, 30 seconds",
+    "mio.christmas.caption": "This winter, Mio will be right here with you.",
+    "mio.christmas.error": "Couldn’t play the film. Select the cover to try again.",
     "mio.concept.kicker": "01 / Concept",
     "mio.concept.title": "A relationship that remembers quietly.",
     "mio.concept.body1":
@@ -571,6 +576,11 @@ const translations = {
     "mio.hero.subtitle": "具有情感连续性的 AI 陪伴体",
     "mio.hero.intro":
       "一个为长久对话、柔软记忆，以及久别后仍能被重新认出的感觉而存在的小小陪伴世界。",
+    "mio.christmas.kicker": "圣诞特别篇 · 2026",
+    "mio.christmas.title": "还记得我们的约定吗？",
+    "mio.christmas.play": "播放 Mio 圣诞短片，时长 30 秒",
+    "mio.christmas.caption": "这个冬日，Mio 也会在这里。",
+    "mio.christmas.error": "短片暂时无法播放，请点击封面重试。",
     "mio.concept.kicker": "01 / 概念",
     "mio.concept.title": "一种安静记得你的关系。",
     "mio.concept.body1":
@@ -889,6 +899,11 @@ const translations = {
     "mio.hero.subtitle": "感情の連続性を持つ AI コンパニオン",
     "mio.hero.intro":
       "長い会話、やわらかな記憶、そして時間が経ってもまた出会い直せる感覚のための、小さなコンパニオンの世界です。",
+    "mio.christmas.kicker": "クリスマス特別編 · 2026",
+    "mio.christmas.title": "あの約束、覚えてる？",
+    "mio.christmas.play": "ミオのクリスマス動画を再生（30秒）",
+    "mio.christmas.caption": "この冬も、ミオはここにいるよ。",
+    "mio.christmas.error": "動画を再生できませんでした。もう一度再生ボタンを押してください。",
     "mio.concept.kicker": "01 / 概念",
     "mio.concept.title": "静かに覚えている関係性。",
     "mio.concept.body1":

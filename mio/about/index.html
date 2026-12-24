@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="sky-blue.css?v=3a4f2b06d581" />
+    <link rel="stylesheet" href="sky-blue.css?v=c3ea8a2479e9" />
     <link rel="stylesheet" href="/cursors.css" />
   </head>
   <body class="mio-sky-blue">
@@ -68,6 +68,28 @@
             <a class="mio-button" href="https://mio.thyuuga.com/mio/" target="_blank" rel="noreferrer" data-i18n="mio.access.visit">Visit Mio →</a>
           </div>
           <div class="hero-orbit" aria-hidden="true"></div>
+        </section>
+
+        <section class="section christmas-special" id="christmas" aria-labelledby="christmas-title">
+          <p class="section-kicker" data-i18n="mio.christmas.kicker">Christmas Special · 2026</p>
+          <h2 class="scroll-reveal-title" id="christmas-title" data-i18n="mio.christmas.title">Do you remember our promise?</h2>
+          <figure class="christmas-film scroll-reveal-content">
+            <div class="christmas-player">
+              <video hidden controls playsinline preload="none" width="1920" height="1080"
+                poster="../../asset/mio/video/Mio_Christmas.webp" aria-labelledby="christmas-title"></video>
+              <button class="christmas-play" type="button" aria-labelledby="christmas-play-label" hidden>
+                <img src="../../asset/mio/video/Mio_Christmas.webp" width="1920" height="1080" alt="" decoding="async" />
+                <span id="christmas-play-label" data-i18n="mio.christmas.play" hidden>Play Mio’s Christmas film, 30 seconds</span>
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+                  <path d="M6 4.6C6 3.4 7.3 2.7 8.3 3.3L21 10.7a1.5 1.5 0 0 1 0 2.6L8.3 20.7C7.3 21.3 6 20.6 6 19.4Z" fill="currentColor"/>
+                </svg>
+                <span class="christmas-duration" aria-hidden="true">0:30</span>
+              </button>
+              <noscript><a href="../../asset/mio/video/Mio_Christmas_EN.mp4">Watch Mio’s Christmas film (0:30)</a></noscript>
+            </div>
+            <p class="christmas-error" role="alert" data-i18n="mio.christmas.error" hidden>Couldn’t play the film. Select the cover to try again.</p>
+            <figcaption data-i18n="mio.christmas.caption">This winter, Mio will be right here with you.</figcaption>
+          </figure>
         </section>
 
         <section
@@ -635,6 +657,7 @@
     </div>
 
     <script src="../../script.js"></script>
+    <script type="module" src="./christmas.mjs"></script>
     <script type="module" src="./modes.mjs"></script>
     <script type="module" src="./expressions.mjs"></script>
     <script type="module" src="./live.mjs"></script>
