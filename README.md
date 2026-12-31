@@ -48,6 +48,8 @@ Inter 和 Newsreader 由页面中的 Google Fonts 样式表加载；网络不可
 - **首页语言转场**：`script.js` 的 `switchLanguage` 控制切换；`home-v2.css` 的 `.localized-copy` 控制文字透明度。先淡出 120ms，在 140ms 时换文案，再淡入 180ms；连续点击以最后一次为准。内层文字与原有滚动动画相互独立。
 - 两种效果均响应 `prefers-reduced-motion`。初次加载语言不播放转场。
 
+**2027 新年开场**仅在日本时间 2026 年 12 月 31 日至 2027 年 1 月 3 日显示。每次打开、刷新或从浏览器缓存返回首页都会重新判断日期。[script.js](script.js) 的 `showNewYear` 在活动期内显示[富士山背景](asset/editorial/new-year-2027.webp)并按需加载 [fireworks.mjs](fireworks.mjs)。约 4.4 秒后回到首页，也可点按、滚动或按键跳过。开启减少动态效果时只显示 1.5 秒静态祝福。1 月 4 日零点起不再加载这两项资源，无需手动下线。
+
 Mio 介绍页的[圣诞特别篇](mio/about/index.html#christmas)位于首屏与「01 / 概念」之间。三语视频共用第 22.5 秒的[无字幕封面](asset/mio/video/Mio_Christmas.webp)。[christmas.mjs](mio/about/christmas.mjs) 在点击封面时按当前页面语言加载对应的 MP4。切换语言会停止播放并恢复封面，重新点击后才下载另一版视频。
 
 Mio 介绍页的 02 / Mio Live2D 位于 [概念与氛围之间](mio/about/index.html#live2d)。[live.mjs](mio/about/live.mjs) 在人物进入视口时加载 [PSD2Live 网页导出包](mio/about/psd2live/) 中的播放器、WebAssembly 和模型（约 21 MiB）。保留三者的配套版本，部署时确保服务器能提供 `.p2lrt` 和 `.wasm` 文件。静态图 `mio.webp` 来自模型初始帧，供加载中、减少动态效果和加载失败时显示。更换模型时同步更新静态图，并核对眼睛位置和近景构图。移动鼠标或触屏点按可改变视线，离开画面或切到后台会暂停渲染。
