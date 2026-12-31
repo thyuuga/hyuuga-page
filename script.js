@@ -118,6 +118,8 @@ const translations = {
     "v2.nav.about": "About",
     "v2.nav.contact": "Contact",
     "v2.skip": "Skip to content",
+    "v2.newYear": "Happy New Year",
+    "v2.skipIntro": "Skip",
     "v2.eyebrow": "Independent Development · Life & Creativity",
     "v2.location": "Based in Japan",
     "v2.hero.first": "Take it slow.",
@@ -447,6 +449,8 @@ const translations = {
     "v2.nav.about": "关于",
     "v2.nav.contact": "联系",
     "v2.skip": "跳至正文",
+    "v2.newYear": "新年快乐",
+    "v2.skipIntro": "跳过",
     "v2.eyebrow": "独立开发 · 生活与创造",
     "v2.location": "生活在日本",
     "v2.hero.first": "慢一点，",
@@ -769,6 +773,8 @@ const translations = {
     "v2.nav.about": "紹介",
     "v2.nav.contact": "連絡",
     "v2.skip": "本文へ移動",
+    "v2.newYear": "あけましておめでとうございます",
+    "v2.skipIntro": "スキップ",
     "v2.eyebrow": "個人開発 · 暮らしとものづくり",
     "v2.location": "日本で暮らしています",
     "v2.hero.first": "焦らず、",
@@ -1025,8 +1031,12 @@ const getInitialLanguage = () => {
     return "en";
   }
 
-  const savedLanguage = localStorage.getItem("language");
-  return translations[savedLanguage] ? savedLanguage : "en";
+  try {
+    const savedLanguage = localStorage.getItem("language");
+    return translations[savedLanguage] ? savedLanguage : "en";
+  } catch {
+    return "en";
+  }
 };
 
 const setLanguage = (language) => {
@@ -1074,7 +1084,11 @@ const setLanguage = (language) => {
 
   document.documentElement.lang = language;
   document.body.dataset.language = language;
-  localStorage.setItem("language", language);
+  try {
+    localStorage.setItem("language", language);
+  } catch {
+    // Keep the current language and the rest of the page usable without storage.
+  }
 };
 
 let languageChangeTimer;
@@ -1103,6 +1117,48 @@ languageButtons.forEach((button) => {
 });
 
 setLanguage(getInitialLanguage());
+
+// Celebrate on each homepage visit, through the end of January 3 in Japan.
+const newYear = document.querySelector(".new-year");
+function showNewYear() {
+  const now = Date.now();
+  if (now < Date.parse("2026-12-31T00:00:00+09:00") ||
+      now >= Date.parse("2027-01-04T00:00:00+09:00")) return;
+  if (document.hidden) {
+    document.addEventListener("visibilitychange", showNewYear, { once: true });
+    return;
+  }
+
+  const controller = new AbortController();
+  const { signal } = controller;
+  const reduced = reduceMotionQuery.matches;
+  const duration = reduced ? 1500 : 4400;
+  const timer = window.setTimeout(dismiss, duration);
+  function dismiss() {
+    window.clearTimeout(timer);
+    controller.abort();
+    newYear.hidden = true;
+  }
+  newYear.addEventListener("click", dismiss, { signal });
+  for (const event of ["keydown", "wheel", "touchmove", "pagehide"]) {
+    window.addEventListener(event, dismiss, { signal, passive: true });
+  }
+  reduceMotionQuery.addEventListener("change", dismiss, { signal });
+  newYear.style.setProperty("--duration", duration + "ms");
+  newYear.hidden = false;
+
+  if (!reduced) {
+    import("./fireworks.mjs").then(({ playFireworks }) => {
+      if (!signal.aborted) playFireworks(newYear.querySelector("canvas"), signal);
+    }).catch(() => {}); // The greeting works without the optional canvas effect.
+  }
+}
+if (newYear) {
+  showNewYear();
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) showNewYear();
+  });
+}
 
 // Track the real navigation height, including language changes and mobile wrapping.
 // This only sizes the opening section; scrolling remains entirely browser-native.
